@@ -4,24 +4,28 @@ import { useState } from "react";
 import type { Project } from "@/lib/types";
 import { ProjectCard } from "./ProjectCard";
 
+const PER_ROW = 3;
+
 export function Projects({ projects }: { projects: Project[] }) {
   const [showAll, setShowAll] = useState(false);
   const featured = projects.filter((project) => project.featured);
-  const rest = projects.filter((project) => !project.featured);
+  const ordered = [...featured, ...projects.filter((project) => !project.featured)];
+  // Fill the last row, so the closed grid never ends with a gap.
+  const shown = Math.max(1, Math.ceil(featured.length / PER_ROW)) * PER_ROW;
 
   return (
     <section id="projects" className="projects wrap">
       <h2 className="display">Projects</h2>
       <div id="project-grid" className="project-grid">
-        {[...featured, ...rest].map((project) => (
+        {ordered.map((project, index) => (
           <ProjectCard
             key={project.id}
             project={project}
-            hidden={!project.featured && !showAll}
+            hidden={index >= shown && !showAll}
           />
         ))}
       </div>
-      {rest.length > 0 && (
+      {ordered.length > shown && (
         <button
           type="button"
           className="button"

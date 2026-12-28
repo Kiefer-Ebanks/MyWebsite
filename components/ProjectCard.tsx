@@ -21,7 +21,7 @@ export function ProjectCard({
             alt={project.image_alt}
             fill
             // Wide screenshots are cropped to a square, so ask for extra width.
-            sizes="(max-width: 700px) 120vw, 75vw"
+            sizes="(max-width: 700px) 120vw, (max-width: 960px) 75vw, 50vw"
             style={{ objectPosition: project.image_focus }}
           />
         </div>

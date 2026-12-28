@@ -61,7 +61,7 @@ export const SECTIONS: Section[] = [
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "date", label: "Date", type: "text" },
-      { key: "featured", label: "Show before \"See all projects\" is clicked", type: "checkbox" },
+      { key: "featured", label: "Show among the first projects", type: "checkbox" },
       { key: "summary", label: "Short summary", type: "textarea", hint: "Shown on the project's card." },
       { key: "description", label: "Full description", type: "textarea", hint: "Kept here for you. The site shows the short summary." },
       { key: "tech", label: "Built with", type: "list" },
