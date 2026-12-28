@@ -656,7 +656,7 @@ img {
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 40px clamp(32px, 5vw, 80px);
-  padding-block: 64px 88px;
+  padding-block: 40px;
   background: var(--mist);
 }
 
@@ -672,18 +672,29 @@ img {
 }
 
 .resume-pages {
-  flex: 2.4 1 min(560px, 100%);
   display: grid;
   gap: 24px;
-  min-width: 0;
-  max-width: 860px;
-  margin-left: auto;
+  /* As wide as it can be while a whole page (1406 x 1988) fits on the screen. */
+  width: min(100%, max(320px, (100svh - 80px) * 1406 / 1988));
+  margin-inline: auto;
 }
 
 .resume-pages img {
   width: 100%;
   height: auto;
   box-shadow: 0 10px 34px rgb(0 0 0 / 0.13);
+}
+
+/* With room to spare, the page sits in the middle and the title beside it. */
+@media (min-width: 1200px) {
+  .resume {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .resume-pages {
+    width: min(50vw, max(320px, (100svh - 80px) * 1406 / 1988));
+  }
 }
 
 /* Creative -------------------------------------------------------------------------- */
