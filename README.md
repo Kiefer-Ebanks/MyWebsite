@@ -3,34 +3,34 @@
 Next.js site on Netlify. Text, images and the resume live in Supabase and are
 edited at `/admin`.
 
-Until Supabase is connected, the site shows the starting content in
-`lib/seed.ts`, so it works from the first deploy.
+Until content is imported into Supabase, the site shows the starting content in
+`lib/seed.ts`.
 
-## Connect Supabase (once)
+## Supabase
 
-1. Create a project at [supabase.com](https://supabase.com/dashboard).
-2. **Authentication > Users > Add user**: create your login, with "Auto Confirm
+The project and its public key are set in `lib/supabase-config.ts`. To move to a
+new project:
+
+1. **Authentication > Users > Add user**: create your login, with "Auto Confirm
    User" on.
-3. **SQL Editor**: paste all of `supabase/schema.sql` and run it. It creates the
-   tables, image storage and access rules, and makes the login from step 2 the
+2. **SQL Editor**: paste all of `supabase/schema.sql` and run it. It creates the
+   tables, image storage and access rules, and makes the login from step 1 the
    admin.
-4. **Authentication > Sign In / Providers**: turn off "Allow new users to sign
+3. **Authentication > Sign In / Providers**: turn off "Allow new users to sign
    up". (Other logins couldn't edit anything anyway.)
-5. **Authentication > URL Configuration**: set the Site URL to
+4. **Authentication > URL Configuration**: set the Site URL to
    `https://kieferebanks.netlify.app` and add
    `https://kieferebanks.netlify.app/admin` as a redirect URL, so "Forgot
    password?" works.
-6. In Netlify, **Project configuration > Environment variables**, add
-   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from
-   Supabase's **Settings > API Keys**. Both are public by design, so leave
-   "Contains secret values" off. Never add the secret key.
-7. Redeploy, sign in at `/admin` and press **Import my content**.
+5. Put the project's URL and publishable key in `lib/supabase-config.ts`, or in
+   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Never
+   use the secret key.
+6. Deploy, sign in at `/admin` and press **Import my content**.
 
 ## Run it locally
 
 ```sh
 npm install
-cp .env.example .env.local   # optional, to use Supabase
 npm run dev
 ```
 

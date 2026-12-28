@@ -30,6 +30,8 @@ as $$
     select 1 from public.admins where user_id = (select auth.uid())
   );
 $$;
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 
 -- Content --------------------------------------------------------------------
 

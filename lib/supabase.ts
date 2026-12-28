@@ -1,12 +1,9 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { SUPABASE_KEY, SUPABASE_URL } from "./supabase-config";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-
-/** A client that sends the given user's token, or null before setup. */
-export function serverClient(accessToken?: string): SupabaseClient | null {
-  if (!url || !key) return null;
-  return createClient(url, key, {
+/** A client for one request, which acts as the given user if there is a token. */
+export function serverClient(accessToken?: string): SupabaseClient {
+  return createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
     ...(accessToken && {
       global: { headers: { Authorization: `Bearer ${accessToken}` } },
@@ -14,11 +11,8 @@ export function serverClient(accessToken?: string): SupabaseClient | null {
   });
 }
 
-let browser: SupabaseClient | null = null;
+let browser: SupabaseClient | undefined;
 
 /** The one client the admin page shares, which keeps the login session. */
-export function browserClient(): SupabaseClient | null {
-  if (!url || !key) return null;
-  browser ??= createClient(url, key);
-  return browser;
-}
+export const browserClient = () =>
+  (browser ??= createClient(SUPABASE_URL, SUPABASE_KEY));

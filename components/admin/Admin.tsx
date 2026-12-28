@@ -19,7 +19,6 @@ export function Admin() {
   const [recovering, setRecovering] = useState(false);
 
   useEffect(() => {
-    if (!db) return;
     const { data } = db.auth.onAuthStateChange((event, next) => {
       setSession(next);
       if (event === "PASSWORD_RECOVERY") setRecovering(true);
@@ -27,25 +26,16 @@ export function Admin() {
     return () => data.subscription.unsubscribe();
   }, [db]);
 
-  if (!db) {
-    return (
-      <Notice title="Not connected yet">
-        This page needs your Supabase project. Follow the setup steps in the
-        repository&apos;s README, then come back.
-      </Notice>
-    );
-  }
-  if (session === undefined) return <Notice title="Loading" />;
+  if (session === undefined) return <Loading />;
   if (!session) return <Login db={db} />;
   if (recovering) return <NewPassword db={db} onDone={() => setRecovering(false)} />;
   return <Dashboard key={session.user.id} />;
 }
 
-function Notice({ title, children }: { title: string; children?: React.ReactNode }) {
+function Loading() {
   return (
     <main className="admin-center">
-      <h1>{title}</h1>
-      {children && <p>{children}</p>}
+      <h1>Loading</h1>
     </main>
   );
 }
@@ -53,7 +43,7 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
 type Status = "loading" | "denied" | "empty" | "ready" | { error: string };
 
 function Dashboard() {
-  const db = browserClient()!;
+  const db = browserClient();
   const [status, setStatus] = useState<Status>("loading");
   const [settings, setSettings] = useState<Settings>();
   const [tab, setTab] = useState("projects");
@@ -93,7 +83,7 @@ function Dashboard() {
     </button>
   );
 
-  if (status === "loading") return <Notice title="Loading" />;
+  if (status === "loading") return <Loading />;
   if (typeof status === "object") {
     return (
       <main className="admin-center">
@@ -108,7 +98,7 @@ function Dashboard() {
     return (
       <main className="admin-center">
         <h1>This login can&apos;t edit</h1>
-        <p>Sign in with the login you created before running supabase/schema.sql.</p>
+        <p>Sign in with the admin login instead.</p>
         {signOut}
       </main>
     );

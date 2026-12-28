@@ -13,13 +13,12 @@ const TABLES: TableName[] = [
 ];
 
 /**
- * Everything the public pages show. Uses the starting content until Supabase
- * is connected and imported. A database error throws on purpose, so visitors
+ * Everything the public pages show. Uses the starting content until it
+ * has been imported into Supabase. A database error throws on purpose, so visitors
  * keep seeing the last good page instead of outdated starting content.
  */
 export const getContent = cache(async (): Promise<Content> => {
   const db = serverClient();
-  if (!db) return seed;
 
   const [settings, ...lists] = await Promise.all([
     db.from("settings").select("*").maybeSingle(),

@@ -1,14 +1,12 @@
+import { SUPABASE_KEY, SUPABASE_URL } from "../../lib/supabase-config";
+
 /**
  * Supabase pauses free projects after a week without activity, which would
  * take the images and /admin offline. One small read a day prevents that.
  */
 async function keepAwake() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return;
-
-  const response = await fetch(`${url}/rest/v1/settings?select=id`, {
-    headers: { apikey: key },
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/settings?select=id`, {
+    headers: { apikey: SUPABASE_KEY },
   });
   if (!response.ok) throw new Error(`Supabase answered ${response.status}`);
 }

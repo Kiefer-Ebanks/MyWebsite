@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+import { SUPABASE_URL } from "./lib/supabase-config";
 
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 85],
-    remotePatterns: supabaseUrl
-      ? [new URL("/storage/v1/object/public/media/**", supabaseUrl)]
-      : [],
+    remotePatterns: [
+      new URL("/storage/v1/object/public/media/**", SUPABASE_URL),
+    ],
   },
 };
 
