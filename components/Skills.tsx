@@ -7,7 +7,7 @@ const GROUPS = [
 
 export function Skills({ skills }: { skills: Skill[] }) {
   return (
-    <section id="skills" className="skills on-black wrap">
+    <section id="skills" className="skills wrap">
       <h2 className="display">Skills</h2>
       {GROUPS.map(([category, label]) => (
         <div key={category} className="skill-group">
