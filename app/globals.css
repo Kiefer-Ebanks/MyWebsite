@@ -395,9 +395,9 @@ img {
   inset: auto 0 0;
   padding: clamp(16px, 1.4vw, 22px) clamp(18px, 1.6vw, 26px)
     clamp(18px, 1.5vw, 24px);
-  border-top: 1px solid #3a3a3a;
-  background: var(--ink);
-  color: var(--paper);
+  border-top: 1px solid #d6d6d6;
+  background: var(--paper);
+  color: var(--ink);
   transform: translateY(101%);
   transition: transform 0.5s var(--ease);
 }
@@ -423,7 +423,7 @@ img {
 
 .project-panel time {
   margin-left: 10px;
-  color: var(--ash);
+  color: #666;
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0;
