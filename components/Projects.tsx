@@ -14,7 +14,7 @@ export function Projects({ projects }: { projects: Project[] }) {
   const shown = Math.max(1, Math.ceil(featured.length / PER_ROW)) * PER_ROW;
 
   return (
-    <section id="projects" className="projects wrap">
+    <section id="projects" className="projects on-black wrap">
       <h2 className="display">Projects</h2>
       <div id="project-grid" className="project-grid">
         {ordered.map((project, index) => (

@@ -53,7 +53,7 @@ export function Carousel({ kind, items }: { kind: "films" | "photos"; items: Ite
   };
 
   return (
-    <div className={films ? "carousel on-black" : "carousel"}>
+    <div className={films ? "carousel on-gray" : "carousel"}>
       <div className="carousel-head wrap">
         <h3 className="display">{films ? "Short films" : "Photos"}</h3>
         <div className="carousel-arrows">

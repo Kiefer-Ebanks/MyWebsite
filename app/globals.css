@@ -367,7 +367,7 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
   pointer-events: none;
 }
 
@@ -382,6 +382,7 @@ img {
 }
 
 .project-noimage {
+  color: var(--ink);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -487,7 +488,7 @@ img {
   flex-wrap: wrap;
   gap: 20px clamp(32px, 5vw, 80px);
   padding: 32px 0 36px;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1.5px solid #4a4a4a;
 }
 
 .skill-group h3 {
@@ -519,18 +520,20 @@ img {
   width: 0.9em;
   height: 0.9em;
   object-fit: contain;
-  filter: grayscale(1);
+  /* Inverted, because several logos are black. */
+  filter: invert(1) grayscale(1) brightness(1.5);
   transition: filter 0.3s;
 }
 
 .skill-group li:hover img {
-  filter: none;
+  filter: invert(1) hue-rotate(180deg) brightness(1.4);
 }
 
 /* Experience -------------------------------------------------------------------- */
 
 .experience {
   padding-block: 64px 88px;
+  border-top: 1.5px solid var(--ink);
 }
 
 .jobs {
@@ -553,7 +556,7 @@ img {
   top: 20px;
   bottom: -20px;
   width: 2px;
-  background: #5a5a5a;
+  background: #b5b5b5;
 }
 
 .job::after {
@@ -563,13 +566,13 @@ img {
   top: 13px;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--paper);
+  border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--paper);
 }
 
 .job:first-child::after {
-  background: var(--paper);
+  background: var(--ink);
 }
 
 .job:last-child {
@@ -582,7 +585,7 @@ img {
 
 .job-date {
   padding-top: 9px;
-  color: var(--ash);
+  color: #666;
   font-size: 16px;
   line-height: 1.5;
   text-align: right;
@@ -606,7 +609,7 @@ img {
 }
 
 .job-company span {
-  color: var(--ash);
+  color: #666;
   font-weight: 400;
 }
 
@@ -617,7 +620,7 @@ img {
   margin-top: 18px;
   padding-left: 20px;
   list-style: disc;
-  color: #e4e4e4;
+  color: #333;
   font-size: 17px;
   line-height: 1.55;
 }
@@ -817,8 +820,13 @@ img {
   background: #d6d6d6;
 }
 
-.on-black .carousel-bar {
-  background: #4a4a4a;
+.on-gray {
+  padding-top: 16px;
+  background: var(--mist);
+}
+
+.on-gray .carousel-bar {
+  background: #cacaca;
 }
 
 .carousel-bar div {
