@@ -263,11 +263,14 @@ img {
 .hero-frame img {
   object-fit: cover;
   opacity: 0;
+  /* The photos are stacked, so only the visible one should take clicks. */
+  pointer-events: none;
   transition: opacity 0.4s ease-out;
 }
 
 .hero-frame img.current {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .hero-tabs {
