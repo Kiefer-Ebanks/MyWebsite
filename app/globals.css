@@ -654,6 +654,7 @@ img {
   align-items: flex-start;
   gap: 40px clamp(32px, 5vw, 80px);
   padding-block: 40px;
+  border-top: 1.5px solid var(--ink);
   background: var(--mist);
 }
 
