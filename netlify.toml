@@ -1,9 +1,12 @@
 [build]
-  base = "my-vue-website"
+  base = "/"
   command = "npm run build"
-  publish = "dist"
+  publish = ".next"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[build.environment]
+  NODE_VERSION = "22"
+
+# Named here because the site was first set up for Vue, so Netlify does not
+# add the Next.js adapter by itself. Without it every page is a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
