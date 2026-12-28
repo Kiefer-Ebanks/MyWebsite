@@ -338,6 +338,10 @@ img {
   padding-block: 56px 88px;
 }
 
+.hero + .projects {
+  border-top: 1.5px solid var(--ink);
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -672,6 +676,7 @@ img {
 /* The resume's gray carries on behind this heading. */
 .creative > h2 {
   padding-block: 64px 40px;
+  border-top: 1.5px solid var(--ink);
   background: var(--mist);
 }
 
