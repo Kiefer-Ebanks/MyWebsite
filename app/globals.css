@@ -183,7 +183,7 @@ img {
   grid-area: name;
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(92px, 15.3vw, 220px);
+  font-size: clamp(84px, 14vw, 200px);
   line-height: 0.78;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -328,18 +328,14 @@ img {
   }
 
   .hero h1 {
-    font-size: 29vw;
+    font-size: 26.5vw;
   }
 }
 
 /* Projects ------------------------------------------------------------------ */
 
 .projects {
-  padding-block: 56px 88px;
-}
-
-.hero + .projects {
-  border-top: 1.5px solid var(--ink);
+  padding-block: 64px 88px;
 }
 
 .project-grid {
@@ -479,7 +475,7 @@ img {
 /* Skills ---------------------------------------------------------------------- */
 
 .skills {
-  padding-block: 8px 72px;
+  padding-block: 8px 88px;
 }
 
 .skills > h2 {

@@ -43,9 +43,9 @@ export default async function Home() {
         })}
       />
       <Hero slides={slides} />
+      <Experience jobs={jobs} />
       <Projects projects={projects} />
       <Skills skills={skills} />
-      <Experience jobs={jobs} />
       <Resume pages={settings.resume_pages} />
       <section id="creative" className="creative">
         <h2 className="display wrap">Creative</h2>

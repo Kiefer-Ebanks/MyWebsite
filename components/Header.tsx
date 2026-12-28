@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const LINKS = [
-  ["Projects", "/#projects"],
   ["Experience", "/#experience"],
+  ["Projects", "/#projects"],
   ["Resume", "/#resume"],
   ["Creative", "/#creative"],
   ["Contact", "/#contact"],
