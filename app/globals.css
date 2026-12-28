@@ -696,11 +696,9 @@ img {
 
 /* Creative -------------------------------------------------------------------------- */
 
-/* The resume's gray carries on behind this heading. */
 .creative > h2 {
   padding-block: 64px 40px;
   border-top: 1.5px solid var(--ink);
-  background: var(--mist);
 }
 
 .carousel {
@@ -818,13 +816,8 @@ img {
   background: #d6d6d6;
 }
 
-.on-gray {
-  padding-top: 16px;
-  background: var(--mist);
-}
-
-.on-gray .carousel-bar {
-  background: #cacaca;
+.on-black .carousel-bar {
+  background: #4a4a4a;
 }
 
 .carousel-bar div {
