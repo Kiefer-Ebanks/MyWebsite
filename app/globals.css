@@ -358,6 +358,10 @@ img {
   text-decoration: none;
 }
 
+.project-card[hidden] {
+  display: none;
+}
+
 .project-card::after {
   content: "";
   position: absolute;
@@ -882,125 +886,14 @@ img {
   overflow-wrap: anywhere;
 }
 
-/* Project pages -------------------------------------------------------------------------- */
+/* Page not found ------------------------------------------------------------ */
 
-.back-link {
-  display: inline-block;
-  padding: 12px 0;
-  font-size: 15px;
-  font-weight: 500;
+.not-found {
+  padding-block: 56px 88px;
 }
 
-.project-page {
-  padding-block: 20px 88px;
-}
-
-.project-page h1 {
-  margin: 20px 0 36px;
-  font-size: clamp(64px, 11vw, 176px);
-  overflow-wrap: break-word;
-}
-
-.project-media {
-  background: var(--mist);
-}
-
-.project-media img {
-  width: 100%;
-  height: auto;
-  max-height: 90vh;
-  object-fit: contain;
-}
-
-.project-media iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  background: var(--ink);
-}
-
-.project-info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-  gap: 48px clamp(32px, 6vw, 96px);
-  margin-top: 48px;
-}
-
-.project-facts {
-  display: grid;
-  gap: 28px;
-  align-content: start;
-  justify-items: start;
-}
-
-.project-facts dt {
-  font-size: 14px;
-  color: #666;
-}
-
-.project-facts dd {
-  margin: 4px 0 0;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.project-facts dl {
-  display: grid;
-  gap: 22px;
-  margin: 0;
-}
-
-.project-body p {
-  font-size: clamp(20px, 1.8vw, 26px);
-  line-height: 1.45;
-  letter-spacing: -0.02em;
-  text-wrap: pretty;
-}
-
-.project-body h2 {
-  margin-top: 48px;
-  font-size: clamp(27px, 2.8vw, 40px);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-}
-
-.project-body ul {
-  display: grid;
-  gap: 14px;
-  margin-top: 18px;
-  padding-left: 20px;
-  list-style: disc;
-  font-size: 17px;
-  line-height: 1.55;
-}
-
-.next-project {
-  display: block;
-  padding-block: 56px 64px;
-  text-decoration: none;
-}
-
-.next-project p {
-  margin-bottom: 18px;
-  color: var(--ash);
-  font-size: 16px;
-}
-
-.next-project span {
-  display: block;
-  transition: transform 0.35s var(--ease);
-}
-
-.next-project:hover span {
-  transform: translateX(10px);
-}
-
-@media (max-width: 760px) {
-  .project-info {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.not-found h1 {
+  margin-bottom: 36px;
 }
 
 @media (prefers-reduced-motion: reduce) {

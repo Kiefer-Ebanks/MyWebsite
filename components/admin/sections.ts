@@ -60,23 +60,16 @@ export const SECTIONS: Section[] = [
     newestFirst: true,
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
-      {
-        key: "slug",
-        label: "Page address",
-        type: "text",
-        hint: "The end of the project's link, such as filmboard. Leave it empty to make one from the title.",
-      },
       { key: "date", label: "Date", type: "text" },
-      { key: "featured", label: "Show on the home page", type: "checkbox" },
+      { key: "featured", label: "Show before \"See all projects\" is clicked", type: "checkbox" },
       { key: "summary", label: "Short summary", type: "textarea", hint: "Shown on the project's card." },
-      { key: "description", label: "Full description", type: "textarea", hint: "Shown on the project's own page." },
-      { key: "highlights", label: "What I built", type: "list" },
+      { key: "description", label: "Full description", type: "textarea", hint: "Kept here for you. The site shows the short summary." },
       { key: "tech", label: "Built with", type: "list" },
       {
         key: "link",
         label: "Link",
         type: "text",
-        hint: "A YouTube link plays as a video on the project's page.",
+        hint: "Where the card goes when clicked. Without one, the card isn't clickable.",
       },
       {
         key: "image",
@@ -88,8 +81,8 @@ export const SECTIONS: Section[] = [
       altField,
     ],
     empty: {
-      title: "", slug: "", date: "", featured: false, summary: "", description: "",
-      highlights: [], tech: [], link: "", image: "", image_alt: "", image_focus: "50% 0%",
+      title: "", date: "", featured: false, summary: "", description: "",
+      tech: [], link: "", image: "", image_alt: "", image_focus: "50% 0%",
     },
   },
   {

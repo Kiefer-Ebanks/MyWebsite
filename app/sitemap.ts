@@ -6,16 +6,12 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { projects, photos, films } = await getContent();
-  const full = (image: string) => new URL(image, SITE_URL).href;
   return [
     {
       url: SITE_URL,
-      images: [...films, ...photos].map((item) => full(item.image)),
+      images: [...projects, ...films, ...photos]
+        .filter((item) => item.image)
+        .map((item) => new URL(item.image, SITE_URL).href),
     },
-    { url: `${SITE_URL}/projects` },
-    ...projects.map((project) => ({
-      url: `${SITE_URL}/projects/${project.slug}`,
-      ...(project.image && { images: [full(project.image)] }),
-    })),
   ];
 }

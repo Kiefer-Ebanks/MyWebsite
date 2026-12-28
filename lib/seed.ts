@@ -86,18 +86,12 @@ export const seed: Content = {
 
   projects: list("project", [
     {
-      slug: "filmboard",
       title: "FilmBoard",
       date: "April 2026",
       summary:
         "Plan stories and films in one place, from characters, drawings and images to storyboards and scripts.",
       description:
         "A web app with a Django backend and React frontend that allows users to sign in and plan and lay out any ideas they have for stories or films, from characters, drawings and images, to storyboards and scripts.",
-      highlights: [
-        "Constructed a full-stack film storyboarding web app with React, Django, and SQLite, enabling users to organize and manage film ideas through a detailed, clean and responsive interface.",
-        "Designed secure authentication and data management systems, allowing users to create, edit, and save structured story element models, including ideas, characters, scenes, scripts, storyboards, images and drawings.",
-        "Engineered RESTful backend APIs with Django to handle the relationships between models, ensuring efficient retrieval.",
-      ],
       tech: ["Django", "SQLite", "React", "Excalidraw"],
       link: "https://filmboard-ashen.vercel.app/",
       image: "/media/projects/filmboard.webp",
@@ -106,19 +100,12 @@ export const seed: Content = {
       featured: true,
     },
     {
-      slug: "studybuddy",
       title: "StudyBUddy",
       date: "March - April 2026",
       summary:
         "A mobile app that helps BU students find study partners, tutors and study groups. Built as a group project.",
       description:
         "A mobile app for helping BU students find friends to study with, expert tutors to learn from, join study groups, or even offer up their own services as a tutor and make some money on the side! Built as a group project.",
-      highlights: [
-        "Developed a full-stack mobile app using React Native, Expo, ASP.NET (C#), and PostgreSQL to connect students with study partners, tutors, and group study sessions through an intuitive, centralized platform.",
-        "Implemented the tutor discovery and booking system, designing logic for matching users with tutors and handling end-to-end booking requests, tutor ratings, and session coordination through Supabase and ASP.NET.",
-        "Integrated Stripe for secure in-app payments, enabling users to offer and purchase tutoring services within the platform.",
-        "Engineered backend services with ASP.NET and Supabase, whilst other teammates integrated Firebase for authentication, Stream for real-time messaging, and Google Maps to help users discover nearby study groups and tutors.",
-      ],
       tech: [
         "PostgreSQL",
         "ASP.NET C#",
@@ -137,18 +124,12 @@ export const seed: Content = {
       featured: true,
     },
     {
-      slug: "mini-instagram",
       title: "Mini Instagram",
       date: "March - April 2026",
       summary:
         "An Instagram-like app for web and mobile, with profiles, posts, likes, comments, follows and a feed.",
       description:
         "An Instagram-like app for both web and React Native mobile that allows users to sign in to their profile and upload posts. Users are able to interact by leaving likes, comments, and follows on other accounts and are also shown a feed on the web app of posts from accounts they follow as well.",
-      highlights: [
-        "Developed a full-stack Instagram-like application using Django, React Native, Expo, HTML, and CSS, enabling users to create accounts, upload posts, and manage their profiles across web and mobile platforms.",
-        "Designed and implemented RESTful backend services with Django to handle user authentication, post management, and social interactions including likes, comments, and follows.",
-        "Built a personalized feed system displaying posts from followed users, enhancing engagement and content discovery.",
-      ],
       tech: ["Django", "React Native", "Expo", "HTML", "CSS"],
       link: "https://cs-webapps.bu.edu/kebanks/mini_insta/",
       image: "/media/projects/mini-instagram.webp",
@@ -157,14 +138,12 @@ export const seed: Content = {
       featured: false,
     },
     {
-      slug: "mclaren-dashboard",
       title: "McLaren Dashboard",
       date: "April 2026",
       summary:
         "McLaren's 2025 F1 race results in a searchable table and chart, cached from the Jolpica API.",
       description:
         "A dashboard for McLaren's F1 racing performance during 2025. Uses a MongoDB database to cache McLaren's performance data from the Jolpica API, and the results are displayed in a table and chart in the frontend.",
-      highlights: [],
       tech: ["MongoDB", "Express.js", "Node.js", "React", "Jolpica"],
       link: "https://mclarendashboard.vercel.app/",
       image: "/media/projects/mclaren-dashboard.webp",
@@ -173,14 +152,12 @@ export const seed: Content = {
       featured: true,
     },
     {
-      slug: "formfixer",
       title: "FormFixer",
       date: "Jan 2026 - Present",
       summary:
         "Real-time workout analysis that watches your form during gym exercises and tells you how to correct it.",
       description:
         "Built a real-time workout analysis system that monitors a user's movements during gym exercises and evaluates form accuracy as the workout is performed. The application provides immediate feedback to help users correct technique and reduce injury risk.",
-      highlights: [],
       tech: ["C++", "Go", "OpenCV"],
       link: "",
       image: "",
@@ -189,14 +166,12 @@ export const seed: Content = {
       featured: false,
     },
     {
-      slug: "tps-website",
       title: "TPS Website React Conversion",
       date: "Dec 2025 - Jan 2026",
       summary:
         "A static business site rebuilt in React, with interactive 3D components and built-in email.",
       description:
         "Redesigned the Truss Plant Structures business website in React, transforming it from a static, template-based layout into a modern, interactive experience. This improved user experience and client engagement through clearer content structure, intuitive navigation, and engaging visual elements. The new site includes interactive 3D components and integrated email functionality for quicker communication.",
-      highlights: [],
       tech: ["React", "WordPress", "Google Maps"],
       link: "https://trussplant.ky/",
       image: "/media/projects/truss-plant-structures.webp",
@@ -205,14 +180,12 @@ export const seed: Content = {
       featured: true,
     },
     {
-      slug: "this-website",
       title: "This Website",
       date: "Jan 2026",
       summary:
         "My portfolio, with an admin page where I update everything without touching the code.",
       description:
         "A personal portfolio showcasing my projects, skills, and interests. First built with Vue as a space to explore my work and the ideas I enjoy building, then rebuilt with Next.js and Supabase so I can update everything from my own admin page.",
-      highlights: [],
       tech: ["Next.js", "React", "TypeScript", "Supabase", "Netlify", "Vue"],
       link: "",
       image: "/media/projects/this-website.webp",
@@ -221,14 +194,12 @@ export const seed: Content = {
       featured: false,
     },
     {
-      slug: "phishschool",
       title: "PhishSchool (BostonHacks 2025)",
       date: "Oct 2025",
       summary:
         "A phishing detector and training platform with AI analysis, guided lessons and simulated attacks.",
       description:
         "Developed a full-stack phishing detection and cybersecurity training platform that helps users identify and defend against real-world phishing attacks. The app analyzes suspicious messages and emails using AI-powered detection, and provides interactive training tools for learning. Users can practice through guided lessons, simulated phishing campaigns, and automated feedback.",
-      highlights: [],
       tech: [
         "Python",
         "React",
@@ -250,14 +221,12 @@ export const seed: Content = {
       featured: false,
     },
     {
-      slug: "movie-search",
       title: "Movie Search Web App",
       date: "Aug 2025",
       summary:
         "Search films in real time and explore trending titles, with fuzzy search and live movie data.",
       description:
         "Built a dynamic movie discovery platform that allows users to search for films in real time, explore trending titles, and enjoy a smooth, responsive browsing experience. The application fetches live movie data, tracks user search history for improved usability, and optimizes usability through fuzzy and debounced search handling. The platform delivers a fast, mobile-friendly experience across devices.",
-      highlights: [],
       tech: [
         "React",
         "Tailwind CSS",

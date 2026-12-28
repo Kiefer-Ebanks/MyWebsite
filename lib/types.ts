@@ -11,12 +11,11 @@ export type Slide = Row & {
 };
 
 export type Project = Row & {
-  slug: string;
   title: string;
   date: string;
   summary: string;
+  /** The longer text, kept in /admin. The site shows the summary. */
   description: string;
-  highlights: string[];
   tech: string[];
   link: string;
   image: string;

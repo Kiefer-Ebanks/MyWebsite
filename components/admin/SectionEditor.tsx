@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { publish, removeFiles } from "@/lib/admin";
 import { Fields } from "./Fields";
 import type { Row, Section } from "./sections";
-import { message, slugify, tidy } from "./util";
+import { message, tidy } from "./util";
 
 export function SectionEditor({
   db,
@@ -63,7 +63,6 @@ export function SectionEditor({
   const save = (values: Row) =>
     run(async () => {
       const row = tidy(values) as Row;
-      if (table === "projects") row.slug = slugify((row.slug || row.title) as string);
       const missing = section.fields.find((field) => field.required && !row[field.key]);
       if (missing) throw new Error(`${missing.label} is missing.`);
 
@@ -71,13 +70,7 @@ export function SectionEditor({
         ? db.from(table).update(row).eq("id", row.id)
         : db.from(table).insert(row);
       const { data, error: failed } = await query.select().single();
-      if (failed) {
-        throw new Error(
-          failed.code === "23505"
-            ? "Another project already uses this page address."
-            : failed.message,
-        );
-      }
+      if (failed) throw new Error(failed.message);
 
       const before = rows!.find((item) => item.id === row.id);
       setRows(
@@ -195,7 +188,7 @@ export function SectionEditor({
               >
                 <strong>{title}</strong>
                 {section.subtitleKey && <span>{row[section.subtitleKey] as string}</span>}
-                {row.featured === true && <span>On the home page</span>}
+                {row.featured === true && <span>Shown first</span>}
               </button>
               <button
                 type="button"

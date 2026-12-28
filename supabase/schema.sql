@@ -61,12 +61,10 @@ create table if not exists public.slides (
 create table if not exists public.projects (
   id uuid primary key default gen_random_uuid(),
   position int not null default 0,
-  slug text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
   title text not null,
   date text not null default '',
   summary text not null default '',
   description text not null default '',
-  highlights text[] not null default '{}',
   tech text[] not null default '{}',
   link text not null default '',
   image text not null default '',

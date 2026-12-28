@@ -1,14 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Project } from "@/lib/types";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  hidden,
+}: {
+  project: Project;
+  hidden: boolean;
+}) {
   // The date stays on the same line as the last word of the title.
   const words = project.title.split(" ");
   const lastWord = words.pop();
 
-  return (
-    <Link href={`/projects/${project.slug}`} className="project-card">
+  const content = (
+    <>
       {project.image ? (
         <div className="project-image">
           <Image
@@ -36,6 +41,23 @@ export function ProjectCard({ project }: { project: Project }) {
         <p>{project.summary}</p>
         <p>{project.tech.join(", ")}</p>
       </div>
-    </Link>
+    </>
+  );
+
+  return project.link ? (
+    <a
+      className="project-card"
+      href={project.link}
+      target="_blank"
+      rel="noopener"
+      hidden={hidden}
+    >
+      {content}
+    </a>
+  ) : (
+    // Focusable, so the details also open for people using a keyboard.
+    <div className="project-card" tabIndex={0} role="group" aria-label={project.title} hidden={hidden}>
+      {content}
+    </div>
   );
 }

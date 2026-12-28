@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Carousel } from "@/components/Carousel";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
-import { ProjectCard } from "@/components/ProjectCard";
+import { Projects } from "@/components/Projects";
 import { Resume } from "@/components/Resume";
 import { Skills } from "@/components/Skills";
 import { getContent } from "@/lib/content";
@@ -23,7 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const { slides, projects, skills, jobs, films, photos, settings } =
     await getContent();
-  const featured = projects.filter((project) => project.featured);
 
   return (
     <>
@@ -45,17 +43,7 @@ export default async function Home() {
         })}
       />
       <Hero slides={slides} />
-      <section id="projects" className="projects wrap">
-        <h2 className="display">Projects</h2>
-        <div className="project-grid">
-          {featured.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-        <Link href="/projects" className="button">
-          See all {projects.length} projects
-        </Link>
-      </section>
+      <Projects projects={projects} />
       <Skills skills={skills} />
       <Experience jobs={jobs} />
       <Resume pages={settings.resume_pages} />
