@@ -175,7 +175,7 @@ img {
 .hero {
   display: grid;
   grid-template: "name media" auto "text media" 1fr / minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px clamp(32px, 5vw, 80px);
+  gap: 26px clamp(32px, 5vw, 80px);
   padding-block: clamp(28px, 3.2vw, 46px) 64px;
 }
 
@@ -183,7 +183,7 @@ img {
   grid-area: name;
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(100px, 17vw, 246px);
+  font-size: clamp(92px, 15.3vw, 220px);
   line-height: 0.78;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -324,11 +324,11 @@ img {
 @media (max-width: 860px) {
   .hero {
     grid-template: "name" "media" "text" / minmax(0, 1fr);
-    gap: 32px;
+    gap: 26px;
   }
 
   .hero h1 {
-    font-size: 32.5vw;
+    font-size: 29vw;
   }
 }
 
