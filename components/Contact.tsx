@@ -33,7 +33,7 @@ export function Contact({ settings }: { settings: Settings }) {
   ].filter((link) => link.href);
 
   return (
-    <section id="contact" className="contact wrap">
+    <section id="contact" className="contact on-black wrap">
       <div className="contact-head">
         <h2 className="display">Contact</h2>
         <p>{settings.contact_text}</p>

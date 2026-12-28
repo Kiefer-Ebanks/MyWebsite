@@ -669,8 +669,10 @@ img {
 
 /* Creative -------------------------------------------------------------------------- */
 
+/* The resume's gray carries on behind this heading. */
 .creative > h2 {
   padding-block: 64px 40px;
+  background: var(--mist);
 }
 
 .carousel {
@@ -849,7 +851,7 @@ img {
   justify-content: space-between;
   gap: 72px;
   padding: clamp(22px, 2.4vw, 34px);
-  background: var(--mist);
+  background: #212121;
   text-decoration: none;
   transition:
     background 0.35s,
@@ -857,8 +859,8 @@ img {
 }
 
 .contact-grid a:is(:hover, :focus-visible) {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .contact-grid h3 {
