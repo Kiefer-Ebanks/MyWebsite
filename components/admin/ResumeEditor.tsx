@@ -31,7 +31,7 @@ export function ResumeEditor({
       const pages = await pdfToImages(file);
       setBusy("Uploading");
       const [resume_pdf, ...resume_pages] = await Promise.all(
-        [file, ...pages].map((blob) => upload(db, "resume", blob)),
+        [file, ...pages].map((blob) => upload(db, "resume", blob, file.name)),
       );
       const result = await db
         .from("settings")

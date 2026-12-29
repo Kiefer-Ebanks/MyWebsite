@@ -143,7 +143,8 @@ function ImageField({
     onUploading(true);
     setError("");
     try {
-      onChange({ [field.key]: await upload(db, folder, await shrinkImage(file)) });
+      const image = await shrinkImage(file);
+      onChange({ [field.key]: await upload(db, folder, image, file.name) });
     } catch (problem) {
       setError(message(problem));
     }
