@@ -43,9 +43,31 @@ const EXTENSIONS: Record<string, string> = {
   "application/pdf": "pdf",
 };
 
-/** Uploads a file under a new name and returns its public address. */
-export async function upload(db: SupabaseClient, folder: string, file: Blob) {
-  const path = `${folder}/${crypto.randomUUID()}.${EXTENSIONS[file.type] ?? "bin"}`;
+/** "Café photo (1).JPG" becomes "cafe-photo-1", which is safe in an address. */
+function slug(fileName: string) {
+  return fileName
+    .replace(/\.[^.]+$/, "")
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 60)
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * Uploads a file and returns its public address. The address keeps the file's
+ * name, which helps image search. The short ending keeps two files with the same
+ * name apart, and stops browsers from showing an old copy after a replacement.
+ */
+export async function upload(
+  db: SupabaseClient,
+  folder: string,
+  file: Blob,
+  fileName: string,
+) {
+  const name = [slug(fileName), crypto.randomUUID().slice(0, 8)].filter(Boolean).join("-");
+  const path = `${folder}/${name}.${EXTENSIONS[file.type] ?? "bin"}`;
   const { error } = await db.storage
     .from(BUCKET)
     .upload(path, file, { contentType: file.type, cacheControl: YEAR });
