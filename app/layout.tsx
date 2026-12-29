@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   },
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  // Proves to Google Search Console who owns the site. Keep it, or access is lost.
+  verification: { google: "jUFoFicXK6slNAC04_xnwe3pLiQc7dkOe1aOB9Zakbg" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
