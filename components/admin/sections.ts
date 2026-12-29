@@ -101,6 +101,7 @@ export const SECTIONS: Section[] = [
         options: [
           ["languages", "Languages and frameworks"],
           ["tools", "Tools and technologies"],
+          ["other", "Other skills"],
         ],
       },
       { key: "icon", label: "Icon", type: "image", icon: true, hint: "An SVG looks sharpest." },

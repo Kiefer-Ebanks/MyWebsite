@@ -26,7 +26,7 @@ export type Project = Row & {
 
 export type Skill = Row & {
   name: string;
-  category: "languages" | "tools";
+  category: "languages" | "tools" | "other";
   icon: string;
 };
 

@@ -77,7 +77,7 @@ create table if not exists public.skills (
   id uuid primary key default gen_random_uuid(),
   position int not null default 0,
   name text not null,
-  category text not null check (category in ('languages', 'tools')),
+  category text not null check (category in ('languages', 'tools', 'other')),
   icon text not null default ''
 );
 
