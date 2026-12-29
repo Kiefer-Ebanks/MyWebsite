@@ -51,6 +51,15 @@ export type Photo = Row & {
   image_alt: string;
 };
 
+export type Storyboard = Row & {
+  title: string;
+  idea: string;
+  /** The finished film, if there is one. */
+  link: string;
+  /** Pictures of the pages, in reading order. The first is the cover. */
+  pages: string[];
+};
+
 export type Settings = {
   id: number;
   description: string;
@@ -69,6 +78,7 @@ export type Content = {
   jobs: Job[];
   films: Film[];
   photos: Photo[];
+  storyboards: Storyboard[];
   settings: Settings;
 };
 

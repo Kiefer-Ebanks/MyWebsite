@@ -108,13 +108,23 @@ create table if not exists public.photos (
   image_alt text not null default ''
 );
 
+create table if not exists public.storyboards (
+  id uuid primary key default gen_random_uuid(),
+  position int not null default 0,
+  title text not null,
+  idea text not null default '',
+  link text not null default '',
+  pages text[] not null default '{}'
+);
+
 -- Anyone can read the content. Only the admin can change it.
 do $$
 declare
   t text;
 begin
   foreach t in array array[
-    'settings', 'slides', 'projects', 'skills', 'jobs', 'films', 'photos'
+    'settings', 'slides', 'projects', 'skills', 'jobs', 'films', 'photos',
+    'storyboards'
   ] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('grant select on public.%I to anon, authenticated', t);

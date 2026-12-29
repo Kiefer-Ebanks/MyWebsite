@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
 import { Resume } from "@/components/Resume";
 import { Skills } from "@/components/Skills";
+import { Storyboards } from "@/components/Storyboards";
 import { getContent } from "@/lib/content";
 import { jsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const { slides, projects, skills, jobs, films, photos, settings } =
+  const { slides, projects, skills, jobs, films, photos, storyboards, settings } =
     await getContent();
 
   return (
@@ -51,6 +52,7 @@ export default async function Home() {
         <h2 className="display wrap">Creative</h2>
         <Carousel kind="films" items={films} />
         <Carousel kind="photos" items={photos} />
+        <Storyboards storyboards={storyboards} />
       </section>
       <Contact settings={settings} />
     </>

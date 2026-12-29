@@ -848,6 +848,248 @@ img {
   letter-spacing: -0.045em;
 }
 
+/* Storyboards ------------------------------------------------------------------------- */
+
+.storyboards {
+  padding-block: 60px 88px;
+  background: var(--mist);
+}
+
+.storyboards > h3 {
+  font-size: clamp(46px, 5vw, 72px);
+}
+
+.storyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px clamp(24px, 3vw, 44px);
+  margin-top: 36px;
+}
+
+.storyboards > .button {
+  display: flex;
+  margin: 56px auto 0;
+}
+
+.storyboard-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.storyboard-card > span {
+  display: block;
+}
+
+.storyboard-cover {
+  position: relative;
+  margin: 0 12px 22px 0;
+  transition: transform 0.5s var(--ease);
+}
+
+.storyboard-cover > span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px #cfcfcf;
+}
+
+/* Two sheets peeking out behind the cover show that there are more pages. */
+.storyboard-cover.stack::before,
+.storyboard-cover.stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px #cfcfcf;
+}
+
+.storyboard-cover.stack::before {
+  transform: translate(12px, 12px);
+}
+
+.storyboard-cover.stack::after {
+  transform: translate(6px, 6px);
+}
+
+.storyboard-cover img {
+  object-fit: cover;
+  object-position: 0 0;
+  transition: transform 0.5s var(--ease);
+}
+
+.storyboard-card:is(:hover, :focus-visible) .storyboard-cover {
+  transform: translateY(-6px);
+}
+
+.storyboard-card:is(:hover, :focus-visible) img {
+  transform: scale(1.04);
+}
+
+.storyboard-title {
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.storyboard-idea {
+  margin-top: 6px;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.storyboard-count {
+  margin-top: 8px;
+  color: #666;
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .storyboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .storyboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px 20px;
+  min-height: 72px;
+  padding: 10px clamp(16px, 3vw, 32px);
+  font-size: 16px;
+}
+
+.viewer-bar h4 {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.viewer-hint {
+  flex: 1;
+  color: var(--ash);
+}
+
+.viewer-arrows {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.viewer-button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid currentColor;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.viewer-button:hover {
+  opacity: 0.6;
+}
+
+.viewer-button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.viewer-track {
+  display: flex;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer-track.zoomed {
+  overflow: hidden;
+}
+
+.viewer-page {
+  flex: 0 0 100%;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.viewer-page button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.viewer-page button:focus-visible {
+  outline-offset: -3px;
+}
+
+.viewer-page img {
+  width: auto;
+  max-width: 100vw;
+  height: auto;
+  max-height: calc(100dvh - 144px);
+  background: var(--paper);
+}
+
+.zoomed .viewer-page {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.zoomed .viewer-page button {
+  display: block;
+  width: max(1100px, 100%);
+  cursor: zoom-out;
+}
+
+.zoomed .viewer-page img {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+}
+
 /* Contact ----------------------------------------------------------------------------- */
 
 .contact {

@@ -3,6 +3,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { useId, useState } from "react";
 import { shrinkImage, upload } from "@/lib/admin";
+import { PagesField } from "./PagesField";
 import type { Field } from "./sections";
 import { message } from "./util";
 
@@ -30,6 +31,13 @@ export function Fields({
         key={field.key}
         {...{ db, folder, field, values, onChange, onUploading }}
       />
+    ) : field.type === "pages" ? (
+      <PagesField
+        key={field.key}
+        {...{ db, folder, field, onUploading }}
+        pages={values[field.key] as string[]}
+        onChange={(pages) => onChange({ [field.key]: pages })}
+      />
     ) : (
       <SimpleField
         key={field.key}
@@ -46,7 +54,7 @@ function SimpleField({
   value,
   onChange,
 }: {
-  field: Exclude<Field, { type: "image" }>;
+  field: Exclude<Field, { type: "image" | "pages" }>;
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
