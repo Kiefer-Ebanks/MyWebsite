@@ -58,13 +58,15 @@ export function SectionEditor({
   };
 
   const images = (row?: Row) =>
-    row && section.imageKey ? [row[section.imageKey] as string] : [];
+    row && section.imageKey ? [row[section.imageKey] as string | string[]].flat() : [];
 
   const save = (values: Row) =>
     run(async () => {
       const row = tidy(values) as Row;
-      const missing = section.fields.find((field) => field.required && !row[field.key]);
-      if (missing) throw new Error(`${missing.label} is missing.`);
+      const missing = section.fields.find(
+        (field) => field.required && ![row[field.key]].flat()[0],
+      );
+      if (missing) throw new Error(`Still missing: ${missing.label}.`);
 
       const query = row.id
         ? db.from(table).update(row).eq("id", row.id)
@@ -168,7 +170,7 @@ export function SectionEditor({
           const title = row[section.titleKey] as string;
           const up = neighbor(index, -1);
           const down = neighbor(index, 1);
-          const image = section.imageKey && (row[section.imageKey] as string);
+          const image = images(row)[0];
           return (
             <li key={row.id}>
               {section.imageKey && (

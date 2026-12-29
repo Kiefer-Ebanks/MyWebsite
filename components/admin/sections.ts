@@ -7,7 +7,8 @@ type Base = { key: string; label: string; hint?: string; required?: boolean };
 export type Field =
   | (Base & { type: "text" | "textarea" | "list" | "checkbox" })
   | (Base & { type: "select"; options: [value: string, label: string][] })
-  | (Base & { type: "image"; focusKey?: string; icon?: boolean });
+  | (Base & { type: "image"; focusKey?: string; icon?: boolean })
+  | (Base & { type: "pages" });
 
 export type Section = {
   table: TableName;
@@ -16,6 +17,7 @@ export type Section = {
   noun: string;
   titleKey: string;
   subtitleKey?: string;
+  /** The picture, or the list of pictures, that belongs to an item. */
   imageKey?: string;
   /** Items only trade places with others that share this value. */
   groupKey?: string;
@@ -149,6 +151,32 @@ export const SECTIONS: Section[] = [
       altField,
     ],
     empty: { title: "", image: "", image_alt: "" },
+  },
+  {
+    table: "storyboards",
+    label: "Storyboards",
+    noun: "storyboard",
+    titleKey: "title",
+    subtitleKey: "idea",
+    imageKey: "pages",
+    fields: [
+      { key: "title", label: "Title", type: "text", required: true },
+      { key: "idea", label: "The idea in one sentence", type: "text", hint: "Shown under the title." },
+      {
+        key: "pages",
+        label: "Pages",
+        type: "pages",
+        required: true,
+        hint: "Choose all the images of this storyboard at once, or a PDF. Drag them into order. The first page is the cover.",
+      },
+      {
+        key: "link",
+        label: "Finished film link",
+        type: "text",
+        hint: "Optional. Adds a Watch film button beside the storyboard.",
+      },
+    ],
+    empty: { title: "", idea: "", pages: [], link: "" },
   },
 ];
 

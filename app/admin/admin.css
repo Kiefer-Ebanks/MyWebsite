@@ -243,6 +243,39 @@
   object-fit: contain;
 }
 
+.admin-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.admin-pages li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 10px;
+  background: var(--mist);
+  cursor: grab;
+}
+
+.admin-pages .dragged {
+  opacity: 0.4;
+}
+
+.admin-pages img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.admin-pages li > div {
+  display: flex;
+  gap: 6px;
+}
+
 .admin-resume {
   width: 100%;
   border: 1px solid #ccc;

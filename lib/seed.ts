@@ -413,4 +413,6 @@ export const seed: Content = {
       image_alt: "A toy truck half hidden behind a mound of dirt",
     },
   ]),
+
+  storyboards: [],
 };

@@ -10,6 +10,7 @@ const TABLES: TableName[] = [
   "jobs",
   "films",
   "photos",
+  "storyboards",
 ];
 
 /**
