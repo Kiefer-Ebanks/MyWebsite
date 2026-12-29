@@ -9,6 +9,16 @@ type Item = {
   image: string;
   image_alt: string;
   link?: string;
+  /** A line under the title. */
+  text?: string;
+  /** How much is inside, such as "4 pages". */
+  count?: string;
+};
+
+const KINDS = {
+  films: { heading: "Short films", noun: "short film", className: "carousel on-black" },
+  photos: { heading: "Photos", noun: "photo", className: "carousel" },
+  storyboards: { heading: "Storyboards", noun: "storyboard", className: "carousel on-mist" },
 };
 
 function Arrow({ label, path, onClick }: { label: string; path: string; onClick: () => void }) {
@@ -21,14 +31,23 @@ function Arrow({ label, path, onClick }: { label: string; path: string; onClick:
   );
 }
 
-/** One row of films or photos. The slide at the left edge is the current one. */
-export function Carousel({ kind, items }: { kind: "films" | "photos"; items: Item[] }) {
+/** One row of films, photos or storyboards. The slide at the left edge is the current one. */
+export function Carousel({
+  kind,
+  items,
+  onOpen,
+}: {
+  kind: keyof typeof KINDS;
+  items: Item[];
+  /** Called when the current slide is clicked, for items that open on the page. */
+  onOpen?: (index: number) => void;
+}) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   if (items.length === 0) return null;
 
   const films = kind === "films";
-  const noun = films ? "short film" : "photo";
+  const { heading, noun, className } = KINDS[kind];
   const current = items[Math.min(index, items.length - 1)];
 
   const slides = () => Array.from(track.current!.children) as HTMLElement[];
@@ -53,9 +72,9 @@ export function Carousel({ kind, items }: { kind: "films" | "photos"; items: Ite
   };
 
   return (
-    <div className={films ? "carousel on-black" : "carousel"}>
+    <div className={className}>
       <div className="carousel-head wrap">
-        <h3 className="display">{films ? "Short films" : "Photos"}</h3>
+        <h3 className="display">{heading}</h3>
         <div className="carousel-arrows">
           <Arrow
             label={`Previous ${noun}`}
@@ -74,7 +93,7 @@ export function Carousel({ kind, items }: { kind: "films" | "photos"; items: Ite
         ref={track}
         className={`carousel-track ${kind}`}
         role="group"
-        aria-label={films ? "Short films" : "Photos"}
+        aria-label={heading}
         onScroll={onScroll}
       >
         {items.map((item, i) => (
@@ -82,10 +101,11 @@ export function Carousel({ kind, items }: { kind: "films" | "photos"; items: Ite
             key={item.id}
             type="button"
             className={`carousel-slide ${i === index ? "current" : ""}`}
-            aria-label={`${i === index && item.link ? "Watch" : "Show"} ${item.title}`}
+            aria-label={`${i !== index ? "Show" : onOpen ? "Open" : item.link ? "Watch" : "Show"} ${item.title}`}
             onClick={() => {
-              if (i === index && item.link) window.open(item.link, "_blank", "noopener");
-              else show(i);
+              if (i !== index) show(i);
+              else if (onOpen) onOpen(i);
+              else if (item.link) window.open(item.link, "_blank", "noopener");
             }}
           >
             <Image
@@ -114,8 +134,18 @@ export function Carousel({ kind, items }: { kind: "films" | "photos"; items: Ite
           />
         </div>
         <div className="carousel-caption">
-          <h4 aria-live="polite">{current.title}</h4>
-          {current.link ? (
+          <div>
+            <h4 aria-live="polite">{current.title}</h4>
+            {current.text && <p>{current.text}</p>}
+          </div>
+          {onOpen ? (
+            <div className="carousel-open">
+              <p>{current.count}</p>
+              <button type="button" className="button" onClick={() => onOpen(items.indexOf(current))}>
+                Open {noun}
+              </button>
+            </div>
+          ) : current.link ? (
             <a className="button" href={current.link} target="_blank" rel="noopener">
               Watch film
             </a>

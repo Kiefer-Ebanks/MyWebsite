@@ -814,6 +814,15 @@ img {
   width: clamp(44px, 5vw, 68px);
 }
 
+/* Whole pages, on paper, so no frame or line of text is cut off. */
+.storyboards .carousel-slide {
+  background: var(--paper);
+}
+
+.storyboards .carousel-slide img {
+  object-fit: contain;
+}
+
 .carousel-bar {
   height: 2px;
   margin-top: 28px;
@@ -848,124 +857,33 @@ img {
   letter-spacing: -0.045em;
 }
 
-/* Storyboards ------------------------------------------------------------------------- */
-
-.storyboards {
-  padding-block: 60px 88px;
-  background: var(--mist);
-}
-
-.storyboards > h3 {
-  font-size: clamp(46px, 5vw, 72px);
-}
-
-.storyboard-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px clamp(24px, 3vw, 44px);
-  margin-top: 36px;
-}
-
-.storyboards > .button {
-  display: flex;
-  margin: 56px auto 0;
-}
-
-.storyboard-card {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.storyboard-card > span {
-  display: block;
-}
-
-.storyboard-cover {
-  position: relative;
-  margin: 0 12px 22px 0;
-  transition: transform 0.5s var(--ease);
-}
-
-.storyboard-cover > span {
-  position: relative;
-  z-index: 1;
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--paper);
-  box-shadow: 0 0 0 1px #cfcfcf;
-}
-
-/* Two sheets peeking out behind the cover show that there are more pages. */
-.storyboard-cover.stack::before,
-.storyboard-cover.stack::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--paper);
-  box-shadow: 0 0 0 1px #cfcfcf;
-}
-
-.storyboard-cover.stack::before {
-  transform: translate(12px, 12px);
-}
-
-.storyboard-cover.stack::after {
-  transform: translate(6px, 6px);
-}
-
-.storyboard-cover img {
-  object-fit: cover;
-  object-position: 0 0;
-  transition: transform 0.5s var(--ease);
-}
-
-.storyboard-card:is(:hover, :focus-visible) .storyboard-cover {
-  transform: translateY(-6px);
-}
-
-.storyboard-card:is(:hover, :focus-visible) img {
-  transform: scale(1.04);
-}
-
-.storyboard-title {
-  font-size: clamp(23px, 2vw, 29px);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.045em;
-}
-
-.storyboard-idea {
-  margin-top: 6px;
-  color: #333;
-  font-size: 16px;
+.carousel-caption h4 + p {
+  margin-top: 8px;
   line-height: 1.5;
 }
 
-.storyboard-count {
-  margin-top: 8px;
-  color: #666;
-  font-size: 15px;
+.carousel-open {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
-@media (max-width: 960px) {
-  .storyboard-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.on-mist {
+  background: var(--mist);
+}
+
+/* The longest heading, so on phones it shrinks to fit beside the arrows. */
+@media (max-width: 480px) {
+  .on-mist .carousel-head h3 {
+    font-size: 9.3vw;
   }
 }
 
-@media (max-width: 700px) {
-  .storyboard-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.on-mist .carousel-bar {
+  background: #cfcfcf;
 }
+
+/* Storyboard viewer ------------------------------------------------------------------- */
 
 .viewer {
   width: 100%;
